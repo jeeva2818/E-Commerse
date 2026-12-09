@@ -67,6 +67,11 @@ public class OrdersController(
             status = prop.GetString();
         }
 
+        if (string.IsNullOrWhiteSpace(status))
+        {
+            return BadRequest("Status is required.");
+        }
+
         var order = await context.Orders
             .Include(order => order.OrderItems)
             .FirstOrDefaultAsync(
@@ -124,6 +129,11 @@ public class OrdersController(
         else if (body.ValueKind == System.Text.Json.JsonValueKind.Object && body.TryGetProperty("status", out var prop))
         {
             status = prop.GetString();
+        }
+
+        if (string.IsNullOrWhiteSpace(status))
+        {
+            return BadRequest("Status is required.");
         }
 
         var order = await context.Orders

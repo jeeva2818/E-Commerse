@@ -1,6 +1,6 @@
 # Launch all CrapCart Microservices & YARP API Gateway in separate PowerShell windows
 
-$root = "d:\E-Commerse"
+$root = $PSScriptRoot
 
 $services = @(
     @{ Name = "Catalog.API (:5001)";  Path = "$root\Catalog.API" },
