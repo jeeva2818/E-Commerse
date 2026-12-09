@@ -15,7 +15,9 @@ builder.Services.AddCors(options =>
                 try
                 {
                     var uri = new Uri(origin);
-                    return uri.Host.EndsWith("vercel.app") || uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase);
+                    return uri.Host.Equals("vercel.app", StringComparison.OrdinalIgnoreCase)
+                        || uri.Host.EndsWith(".vercel.app", StringComparison.OrdinalIgnoreCase)
+                        || uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase);
                 }
                 catch
                 {

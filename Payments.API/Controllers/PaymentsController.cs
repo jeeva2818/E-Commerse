@@ -83,23 +83,19 @@ public class PaymentsController(
         try
         {
             var whSecret = config["StripeSettings:WhSecret"];
-            Event stripeEvent;
+            if (string.IsNullOrWhiteSpace(whSecret) ||
+                !Request.Headers.TryGetValue("Stripe-Signature", out var signature) ||
+                string.IsNullOrWhiteSpace(signature))
+            {
+                logger.LogWarning("Rejected Stripe webhook request with missing secret or signature.");
+                return BadRequest("Stripe webhook signature verification failed.");
+            }
 
-            if (!string.IsNullOrWhiteSpace(whSecret) &&
-                Request.Headers.TryGetValue("Stripe-Signature", out var signature))
-            {
-                stripeEvent = EventUtility.ConstructEvent(
-                    json,
-                    signature,
-                    whSecret,
-                    throwOnApiVersionMismatch: false);
-            }
-            else
-            {
-                stripeEvent = EventUtility.ParseEvent(
-                    json,
-                    throwOnApiVersionMismatch: false);
-            }
+            var stripeEvent = EventUtility.ConstructEvent(
+                json,
+                signature,
+                whSecret,
+                throwOnApiVersionMismatch: false);
 
             if (stripeEvent.Data.Object is PaymentIntent intent)
             {
