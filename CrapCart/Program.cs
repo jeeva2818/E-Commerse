@@ -68,4 +68,3 @@ app.MapControllers();
 await DbInitializer.InitDb(app);
 
 app.Run();
-

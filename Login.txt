@@ -9,3 +9,23 @@ Pass =  "seller@CrapCart"
 UserName = "Buyer"
 Email = @buyer
 Pass =  buyer@CrapCart
+
+
+API's
+
+    Basket.API
+>http://localhost:5004
+    Catalog.API
+>http://localhost:5002
+    client
+>https://localhost:3000
+    CrapCart
+>https://localhost:5868
+    Gateway.API
+>http://localhost:5000
+    Identity.API
+>http://localhost:5051
+    Ordering.API   
+>http://localhost:5268
+    Payments.API
+>http://localhost:5025

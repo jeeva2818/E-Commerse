@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrapCart - Master Developer Course Book & Self-Study Handbook</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 14mm 18mm 14mm;
+    @bottom-right {
+      content: counter(page);
+    }
+    @bottom-left {
+      content: "CrapCart Master Developer Handbook - Jeeva J";
+      font-size: 8pt;
+      color: #64748b;
+    }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    background-color: #ffffff;
+    line-height: 1.58;
+    font-size: 9.8pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Header Card */
+  .header-card {
+    background: linear-gradient(135deg, #090d16 0%, #1e1b4b 55%, #831843 100%);
+    color: #ffffff;
+    padding: 26px 30px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+
+  .header-card h1 {
+    margin: 0 0 6px 0;
+    font-size: 21pt;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #f8fafc;
+  }
+
+  .header-card .subtitle {
+    font-size: 11pt;
+    color: #cbd5e1;
+    margin: 0 0 14px 0;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 8.5pt;
+    color: #94a3b8;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    padding-top: 12px;
+  }
+
+  .header-meta strong {
+    color: #f1f5f9;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    break-after: avoid;
+  }
+
+  h2 .section-num {
+    background: #0284c7;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 9pt;
+    margin-right: 8px;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 10px 0;
+    color: #334155;
+  }
+
+  ul, ol {
+    margin: 0 0 12px 0;
+    padding-left: 20px;
+    color: #334155;
+  }
+
+  li {
+    margin-bottom: 5px;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 7.8pt;
+    font-weight: 600;
+    border-radius: 4px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .badge-blue { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+  .badge-green { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+  .badge-red { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
+  .badge-amber { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+
+  /* Tamil aid pill */
+  .tamil-aid {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+    font-size: 8pt;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 4px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px 0;
+    font-size: 8.8pt;
+    break-inside: avoid;
+  }
+
+  th {
+    background-color: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 7px 9px;
+    font-weight: 600;
+    border: 1px solid #0f172a;
+  }
+
+  td {
+    padding: 6px 9px;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  /* Callout boxes */
+  .callout {
+    background: #f8fafc;
+    border-left: 4px solid #0284c7;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    font-size: 9.2pt;
+    break-inside: avoid;
+  }
+
+  .callout.danger {
+    border-left-color: #e11d48;
+    background: #fff1f2;
+  }
+
+  .callout.success {
+    border-left-color: #10b981;
+    background: #f0fdf4;
+  }
+
+  .callout.warning {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+  }
+
+  /* Code blocks */
+  pre, code {
+    font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    font-size: 8.2pt;
+  }
+
+  pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 11px 13px;
+    border-radius: 7px;
+    overflow-x: auto;
+    margin: 9px 0 13px 0;
+    line-height: 1.45;
+    break-inside: avoid;
+  }
+
+  code:not(pre code) {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 2px 4px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    font-size: 8.2pt;
+  }
+
+  /* Diagrams */
+  .diagram-container {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 12px 14px;
+    border-radius: 7px;
+    font-family: Consolas, monospace;
+    font-size: 7.2pt;
+    line-height: 1.35;
+    margin: 11px 0 14px 0;
+    white-space: pre;
+    break-inside: avoid;
+  }
+
+  .page-break {
+    page-break-after: always;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    margin: 12px 0 16px 0;
+    font-size: 8.8pt;
+  }
+  .toc-item {
+    background: #f8fafc;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER / HEADER -->
+<div class="header-card">
+  <h1>ℭ𝔯𝔞𝔭ℭ𝔞𝔯𝔱: Master Developer Course Book & Architecture Handbook</h1>
+  <div class="subtitle">A complete, self-contained study handbook for mastering the CrapCart full-stack e-commerce platform. Covers C# (.NET 10), React 19, Entity Framework Core, YARP Gateway, Redux Toolkit, Stripe, Postman, and Docker.</div>
+  <div class="header-meta">
+    <span>Author: <strong>Jeeva J</strong></span>
+    <span>Backend: <strong>ASP.NET Core (.NET 10) Microservices &amp; YARP</strong></span>
+    <span>Frontend: <strong>React 19, TypeScript, Redux Toolkit, MUI</strong></span>
+    <span>Databases: <strong>SQLite &amp; EF Core 10 (Per-Service)</strong></span>
+    <span>Payments: <strong>Stripe PaymentIntents &amp; Webhooks</strong></span>
+  </div>
+</div>
+
+<!-- TOC -->
+<h3>📖 Table of Contents</h3>
+<div class="toc-grid">
+  <div class="toc-item"><strong>01.</strong> Web Architecture Fundamentals</div>
+  <div class="toc-item"><strong>02.</strong> Monolith vs. Microservices</div>
+  <div class="toc-item"><strong>03.</strong> How Your 6 Skills Connect</div>
+  <div class="toc-item"><strong>04.</strong> C# &amp; ASP.NET Core Masterclass</div>
+  <div class="toc-item"><strong>05.</strong> Entity Framework Core &amp; Databases</div>
+  <div class="toc-item"><strong>06.</strong> Gateway.API (YARP Ingress)</div>
+  <div class="toc-item"><strong>07.</strong> Catalog.API (Products &amp; Filters)</div>
+  <div class="toc-item"><strong>08.</strong> Basket.API (Cart, Cookies &amp; Coupons)</div>
+  <div class="toc-item"><strong>09.</strong> Identity.API (Auth &amp; Addresses)</div>
+  <div class="toc-item"><strong>10.</strong> Ordering.API (Orders &amp; Snapshots)</div>
+  <div class="toc-item"><strong>11.</strong> Payments.API (Stripe &amp; Webhooks)</div>
+  <div class="toc-item"><strong>12.</strong> React 19 Frontend Masterclass</div>
+  <div class="toc-item"><strong>13.</strong> Redux Toolkit &amp; RTK Query</div>
+  <div class="toc-item"><strong>14.</strong> Stripe Payments Complete Lifecycle</div>
+  <div class="toc-item"><strong>15.</strong> Developer Tutorial: Adding New Features</div>
+  <div class="toc-item"><strong>16.</strong> DevOps: Testing, Docker &amp; Cloudflare</div>
+  <div class="toc-item"><strong>17.</strong> Debugging Common Errors</div>
+  <div class="toc-item"><strong>18.</strong> Developer Glossary (English &amp; Tamil)</div>
+</div>
+
+<!-- CHAPTER 1 -->
+<h2><span class="section-num">01</span> Web Architecture Fundamentals <span class="tamil-aid">அடிப்படைக் கோட்பாடுகள்</span></h2>
+
+<p>Before understanding this specific project, let's establish how modern web applications communicate:</p>
+
+<h3>1. The Client-Server Model</h3>
+<ul>
+  <li><strong>The Client (Frontend):</strong> The user interface running in the browser (your <strong>React</strong> app). It renders buttons, colors, and images. It does <em>not</em> directly connect to the database.</li>
+  <li><strong>The Server (Backend):</strong> The programs running on a computer or cloud (your <strong>C# ASP.NET Core</strong> microservices). It processes business rules, talks to the database, and sends data back.</li>
+</ul>
+
+<h3>2. HTTP Requests &amp; Responses</h3>
+<p>Every interaction on the web is an HTTP exchange. The Client sends an <strong>HTTP Request</strong>, and the Server replies with an <strong>HTTP Response</strong>:</p>
+<table>
+  <thead>
+    <tr>
+      <th>HTTP Method</th>
+      <th>Real-World Meaning <span class="tamil-aid">பொருள்</span></th>
+      <th>Example in CrapCart</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>GET</code></td>
+      <td>Read / Fetch data without modifying anything</td>
+      <td><code>GET /api/products</code> (Get list of products)</td>
+    </tr>
+    <tr>
+      <td><code>POST</code></td>
+      <td>Create new data / Submit information</td>
+      <td><code>POST /api/basket/items</code> (Add item to cart)</td>
+    </tr>
+    <tr>
+      <td><code>PUT</code></td>
+      <td>Update existing data completely</td>
+      <td><code>PUT /api/orders/{id}/status</code> (Change order status)</td>
+    </tr>
+    <tr>
+      <td><code>DELETE</code></td>
+      <td>Remove data</td>
+      <td><code>DELETE /api/basket/items/{id}</code> (Remove cart item)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>3. What is JSON?</h3>
+<p><strong>JSON (JavaScript Object Notation)</strong> is the universal language between React and C#. It is simple text representing objects:</p>
+<pre><code>{
+  "id": 1,
+  "name": "Angular Speedster Board 2000",
+  "price": 20000,
+  "brand": "Angular",
+  "quantityInStock": 10
+}</code></pre>
+<p>C# converts its class objects into JSON text (called <em>Serialization</em>), and React parses JSON text back into JavaScript objects.</p>
+
+<!-- CHAPTER 2 -->
+<div class="page-break"></div>
+<h2><span class="section-num">02</span> Monolith vs. Microservices &amp; The Database-per-Service Pattern</h2>
+
+<h3>1. Monolithic Architecture</h3>
+<p>In a traditional monolith, all features (Products, Cart, Login, Orders, Payments) are compiled into <strong>one single program</strong> connected to <strong>one single database</strong>.</p>
+<ul>
+  <li><em>The Problem:</em> If 20,000 users flood the website on Black Friday searching for products, the database locks up. When checkout crashes, the entire website goes down. You cannot scale individual parts.</li>
+</ul>
+
+<h3>2. Microservices Architecture (How CrapCart is Built)</h3>
+<p>In CrapCart, you split the application into <strong>5 autonomous backend microservices</strong> plus <strong>1 Gateway</strong>:</p>
+
+<div class="diagram-container">
+                                +---------------------------------------------------+
+                                |            React 19 Single Page App               |
+                                |       Client Browser (https://localhost:3000)     |
+                                +---------------------------------------------------+
+                                                          |
+                                           Sends all calls to :7000/api
+                                                          v
+                                +---------------------------------------------------+
+                                |           Gateway.API (YARP - Port 7000)          |
+                                |     Reverse Proxy: Dispatches to internal ports   |
+                                +---------------------------------------------------+
+                                        |         |          |          |
+             +--------------------------+         |          |          +--------------------------+
+             |                                    |          |                                     |
+             v                                    v          v                                     v
+    +------------------+                 +------------------+ +------------------+        +------------------+
+    |   Catalog.API    |                 |    Basket.API    | |   Identity.API   |        |   Ordering.API   |
+    |     (:5001)      |                 |     (:5003)      | |     (:5051)      |        |     (:5268)      |
+    | Products/Filters |                 | Cart &amp; Discounts | | Auth &amp; Address   |        | Order Lifecycle  |
+    +------------------+                 +------------------+ +------------------+        +------------------+
+             |                                    |                    |                           |
+       [(catalog.db)]                       [(basket.db)]        [(identity.db)]             [(ordering.db)]
+                                                  ^                    ^                           ^
+                                                  |                    |                           |
+                                        HTTP Read/Write Basket         |                 HTTP Order Status Update
+                                                  |                    |                           |
+                                                  +----------+---------+---------------------------+
+                                                             |
+                                                  +---------------------+
+                                                  |    Payments.API     | &lt;--- Stripe Webhooks
+                                                  |       (:5025)       |
+                                                  | Stripe PaymentIntents|
+                                                  +---------------------+
+</div>
+
+<h3>3. The Database-per-Service Rule <span class="tamil-aid">தனித்தனி தரவுத்தளம்</span></h3>
+<div class="callout warning">
+  <strong>Golden Rule of Microservices:</strong> Never join tables across microservices. <code>Catalog.API</code> cannot touch <code>basket.db</code>, and <code>Ordering.API</code> cannot query <code>catalog.db</code>. Each service owns its database completely. If one service needs data from another, it calls its HTTP API or snapshots the data!
+</div>
+
+<!-- CHAPTER 3 -->
+<div class="page-break"></div>
+<h2><span class="section-num">03</span> How Your 6 Skills Connect Together <span class="tamil-aid">திறன்கள் இணைப்பு</span></h2>
+
+<p>You studied <strong>HTML, CSS, React, C#, Postman, and Docker</strong> as separate subjects. Here is the exact role each skill plays in this project:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Skill</th>
+      <th>Where it lives in CrapCart</th>
+      <th>Real Job in this Project <span class="tamil-aid">செயல்முறை</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>HTML &amp; CSS</strong></td>
+      <td><code>client/index.html</code><br><code>client/src/app/layout/styles.css</code></td>
+      <td>Creates the dark aesthetic: ambient crimson radial gradient (<code>#99101f</code> &rarr; <code>#080102</code>), responsive 4-column product grid, fonts, and button hover states.</td>
+    </tr>
+    <tr>
+      <td><strong>React 19 &amp; TypeScript</strong></td>
+      <td><code>client/src/</code></td>
+      <td>Runs in the customer's browser. Updates pages dynamically without reloading the browser. Manages cart state in Redux and executes API requests.</td>
+    </tr>
+    <tr>
+      <td><strong>C# (.NET 10)</strong></td>
+      <td><code>Catalog.API</code>, <code>Basket.API</code>, <code>Identity.API</code>, <code>Ordering.API</code>, <code>Payments.API</code>, <code>Gateway.API</code></td>
+      <td>The backend engine. Handles business calculations, authenticates users, talks to SQLite databases via Entity Framework Core, and communicates with Stripe.</td>
+    </tr>
+    <tr>
+      <td><strong>Postman</strong></td>
+      <td>Testing Environment</td>
+      <td>The testing tool used to send HTTP requests directly to backend endpoints (e.g. <code>GET /api/products</code>) to verify API responses before writing React code.</td>
+    </tr>
+    <tr>
+      <td><strong>Docker</strong></td>
+      <td><code>Dockerfile</code><br><code>entrypoint.sh</code></td>
+      <td>Packages all 6 C# microservices into an isolated Linux container image so the entire backend can be deployed onto any cloud server with a single command.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- CHAPTER 4 -->
+<div class="page-break"></div>
+<h2><span class="section-num">04</span> C# &amp; ASP.NET Core Web API Masterclass <span class="tamil-aid">சி-ஷார்ப் பாடப் பகுதி</span></h2>
+
+<p>Let's demystify the core C# features used throughout your backend services:</p>
+
+<h3>1. What is an Entity / Model?</h3>
+<p>An entity is a simple C# class that acts as the blueprint for a database table. For example, <code>Catalog.API/Entities/Product.cs</code>:</p>
+<pre><code>namespace Catalog.API.Entities;
+
+public class Product
+{
+    public int Id { get; set; }                           // Primary Key in SQLite
+    public required string Name { get; set; }             // Product Title
+    public required string Description { get; set; }      // Details
+    public long Price { get; set; }                       // Price in cents ($180.00 = 18000)
+    public required string PictureUrl { get; set; }       // Cloudinary URL
+    public required string Type { get; set; }             // Category (e.g. "Boots")
+    public required string Brand { get; set; }            // Manufacturer (e.g. "NetCore")
+    public int QuantityInStock { get; set; }              // Available inventory
+}</code></pre>
+<div class="callout">
+  <strong>Why store Price as long (cents)?</strong> In financial software, storing prices as floating point numbers (e.g. <code>float</code> or <code>double</code>) can cause rounding errors (e.g. <code>0.1 + 0.2 = 0.30000000000000004</code>). Storing integers (cents) guarantees 100% precision.
+</div>
+
+<h3>2. What is a Controller?</h3>
+<p>A Controller is a C# class that listens for incoming HTTP requests and returns HTTP responses. Look at <code>Catalog.API/Controllers/ProductsController.cs</code>:</p>
+<pre><code>[ApiController]                             // Tells ASP.NET this class handles API requests
+[Route("api/[controller]")]                 // URL route: /api/products
+public class ProductsController : ControllerBase
+{
+    private readonly CatalogContext _context; // Database connection bridge
+
+    public ProductsController(CatalogContext context)
+    {
+        _context = context;                 // Injected via Dependency Injection
+    }
+
+    [HttpGet("{id}")]                       // Matches: GET /api/products/3
+    public async Task&lt;ActionResult&lt;Product&gt;&gt; GetProduct(int id)
+    {
+        var product = await _context.Products.FindAsync(id);
+        if (product == null) return NotFound(); // Returns HTTP 404
+        return Ok(product);                     // Returns HTTP 200 with product JSON
+    }
+}</code></pre>
+
+<h3>3. What is Dependency Injection (DI)? <span class="tamil-aid">சார்பு ஊசி முறை</span></h3>
+<p>Notice the constructor above: <code>public ProductsController(CatalogContext context)</code>. You never wrote <code>new CatalogContext()</code> manually. In <code>Program.cs</code>, you register services:</p>
+<pre><code>builder.Services.AddDbContext&lt;CatalogContext&gt;(...);</code></pre>
+<p>ASP.NET Core automatically creates the database connection and passes it into the controller when a request arrives. This pattern is called <strong>Dependency Injection</strong>.</p>
+
+<!-- CHAPTER 5 -->
+<div class="page-break"></div>
+<h2><span class="section-num">05</span> Entity Framework Core &amp; Databases <span class="tamil-aid">தரவுத்தள மேலாண்மை</span></h2>
+
+<p><strong>Entity Framework Core (EF Core)</strong> is an Object-Relational Mapper (ORM). It lets you query SQLite databases using C# code instead of writing raw SQL strings.</p>
+
+<h3>1. The DbContext Bridge</h3>
+<p>Look at <code>Catalog.API/Data/CatalogContext.cs</code>:</p>
+<pre><code>public class CatalogContext : DbContext
+{
+    public CatalogContext(DbContextOptions options) : base(options) {}
+
+    public DbSet&lt;Product&gt; Products { get; set; } // Represents the "Products" table
+}</code></pre>
+
+<h3>2. LINQ: Querying Databases in C#</h3>
+<p>Instead of writing <code>SELECT * FROM Products WHERE Brand = 'NetCore'</code>, you write clean C# LINQ:</p>
+<pre><code>var products = await _context.Products
+    .Where(p =&gt; p.Brand == "NetCore")
+    .OrderBy(p =&gt; p.Price)
+    .ToListAsync();</code></pre>
+<p>EF Core translates that C# LINQ query into optimized SQL and executes it inside SQLite automatically!</p>
+
+<h3>3. Migrations: Tracking Schema Changes</h3>
+<p>When you add a new property to a C# class (e.g. <code>public double Rating { get; set; }</code>), the database table doesn't have that column yet. A <strong>Migration</strong> creates the SQL script to alter the table:</p>
+<pre><code>dotnet ef migrations add AddRatingToProduct
+dotnet ef database update</code></pre>
+
+<!-- CHAPTER 6 -->
+<h2><span class="section-num">06</span> Gateway.API (Port 7000 - YARP Reverse Proxy) <span class="tamil-aid">நுழைவு வாயில்</span></h2>
+
+<p>The <strong>API Gateway</strong> is the single security door for the entire backend:</p>
+<ul>
+  <li>Built with <strong>Microsoft YARP (Yet Another Reverse Proxy)</strong>.</li>
+  <li>React only sends requests to <code>https://localhost:7000/api/...</code>.</li>
+  <li>Gateway inspects the route prefix and forwards it to the private microservice port:</li>
+</ul>
+<pre><code>"Routes": {
+  "catalog-route": {
+    "ClusterId": "catalog-cluster",
+    "Match": { "Path": "/api/products/{**catch-all}" }
+  },
+  "basket-route": {
+    "ClusterId": "basket-cluster",
+    "Match": { "Path": "/api/basket/{**catch-all}" }
+  }
+}</code></pre>
+<div class="callout success">
+  <strong>Why use a Gateway?</strong>
+  1. <strong>CORS Protection:</strong> Only the Gateway needs to handle Cross-Origin Resource Sharing.
+  2. <strong>Security:</strong> Downstream microservices (5001, 5003, etc.) stay private and hidden from the outside world.
+  3. <strong>Exposed Headers:</strong> Exposes the custom <code>Pagination</code> header so React can calculate total pages.
+</div>
+
+<!-- CHAPTER 7 & 8 -->
+<div class="page-break"></div>
+<h2><span class="section-num">07</span> Catalog.API (Port 5001) <span class="tamil-aid">பொருள் பட்டியல் சேவை</span></h2>
+<ul>
+  <li><strong>Database:</strong> <code>catalog.db</code></li>
+  <li><strong>Core Responsibility:</strong> Store products, handle high-speed searching, sorting, and pagination.</li>
+  <li><strong>Server-Side Pagination Algorithm:</strong>
+    <pre><code>// In ProductsController.cs:
+var query = _context.Products.AsQueryable();
+
+// Apply filtering:
+if (!string.IsNullOrEmpty(brand)) 
+    query = query.Where(p =&gt; p.Brand == brand);
+
+// Skip and Take for pagination:
+var pagedProducts = await query
+    .Skip((pageNumber - 1) * pageSize)
+    .Take(pageSize)
+    .ToListAsync();</code></pre>
+  </li>
+  <li><strong>Pagination Header:</strong> Serializes <code>{"currentPage":1,"totalPages":3,"totalCount":18}</code> into response headers.</li>
+</ul>
+
+<h2><span class="section-num">08</span> Basket.API (Port 5003) <span class="tamil-aid">கூடை சேவை</span></h2>
+<ul>
+  <li><strong>Database:</strong> <code>basket.db</code></li>
+  <li><strong>Persistent Guest Cart:</strong> Uses a unique GUID stored in a browser cookie named <code>basketId</code>. Even if an anonymous user closes the browser and returns tomorrow, their items are still in the cart!</li>
+  <li><strong>Internal Service-to-Service HTTP Communication:</strong> When an item is added, <code>Basket.API</code> calls <code>Catalog.API</code> internally via <code>CatalogService.cs</code>:
+    <pre><code>// Basket.API asks Catalog.API: "Does product #3 exist and what is its price?"
+var product = await _httpClient.GetFromJsonAsync&lt;ProductDto&gt;($"https://localhost:5001/api/products/{id}");</code></pre>
+    This guarantees that a malicious user cannot forge prices in their browser!
+  </li>
+  <li><strong>Promo Codes:</strong> <code>DiscountService.cs</code> queries Stripe's promotion code API. If valid, an <code>AppCoupon</code> discount is attached to the basket.</li>
+</ul>
+
+<!-- CHAPTER 9 & 10 -->
+<h2><span class="section-num">09</span> Identity.API (Port 5051) <span class="tamil-aid">பயனர் கணக்கு சேவை</span></h2>
+<ul>
+  <li><strong>Database:</strong> <code>identity.db</code></li>
+  <li><strong>Engine:</strong> Built on <strong>ASP.NET Core Identity</strong>. Automatically handles password hashing (PBKDF2 with salt) and role claims (<code>Member</code> vs <code>Admin</code>).</li>
+  <li><strong>Cookie Authentication:</strong> When a user logs in (<code>POST /api/login?useCookies=true</code>), the server issues a secure HTTP-only cookie. The browser automatically attaches this cookie to subsequent requests.</li>
+  <li><strong>Saved Shipping Addresses:</strong> Saves delivery addresses associated with the user account for quick one-click checkouts.</li>
+</ul>
+
+<h2><span class="section-num">10</span> Ordering.API (Port 5268) <span class="tamil-aid">ஆர்டர் மேலாண்மை சேவை</span></h2>
+<ul>
+  <li><strong>Database:</strong> <code>ordering.db</code></li>
+  <li><strong>Data Snapshotting:</strong> Stores <code>ItemOrdered</code> with product title, picture, and unit price. If a product price is raised from $100 to $150 next year, past orders remain locked at $100.</li>
+  <li><strong>Status Workflow:</strong> <code>Pending</code> &rarr; <code>PaymentReceived</code> &rarr; <code>Shipped</code>.</li>
+</ul>
+
+<!-- CHAPTER 11 & 12 -->
+<div class="page-break"></div>
+<h2><span class="section-num">11</span> Payments.API (Port 5025) &amp; Stripe Integration <span class="tamil-aid">பணப்பரிவர்த்தனை</span></h2>
+
+<p><code>Payments.API</code> is stateless (no database). It manages credit card authorizations and order payment confirmations via Stripe.</p>
+
+<h3>The Two-Phase Payment Lifecycle:</h3>
+<ol>
+  <li><strong>Phase 1 - Payment Intent Creation:</strong>
+    <ul>
+      <li>User enters <code>/checkout</code>. React calls <code>POST /api/payments</code>.</li>
+      <li><code>Payments.API</code> queries <code>Basket.API</code> to get the basket items and recalculate:
+        $$\text{Total Amount} = \text{Subtotal} - \text{Discount} + \text{Delivery Fee}$$</li>
+      <li><code>Payments.API</code> creates a Stripe <code>PaymentIntent</code> and returns a secret token called <code>clientSecret</code>.</li>
+      <li>The <code>clientSecret</code> is saved into the basket.</li>
+    </ul>
+  </li>
+  <li><strong>Phase 2 - Direct Stripe Card Submission:</strong>
+    <ul>
+      <li>The React frontend displays Stripe's credit card input box (Stripe Elements).</li>
+      <li>When the user clicks "Pay", React submits card data directly to Stripe's servers using <code>stripe.confirmPayment(clientSecret)</code>.</li>
+      <li><strong>PCI-DSS Compliance:</strong> Plaintext credit card numbers <em>never</em> touch your servers or database!</li>
+    </ul>
+  </li>
+  <li><strong>Phase 3 - Asynchronous Stripe Webhook:</strong>
+    <ul>
+      <li>When payment succeeds, Stripe's cloud server fires an HTTP notification to <code>POST /api/payments/webhook</code>.</li>
+      <li><code>Payments.API</code> verifies the cryptographic signature (HMAC) using the Stripe Webhook Secret:
+        <pre><code>var stripeEvent = EventUtility.ConstructEvent(json, signature, _webhookSecret);</code></pre>
+      </li>
+      <li>If valid, <code>Payments.API</code> calls <code>Ordering.API</code>: <code>PUT /api/orders/payment-intent/{id}/status</code> &rarr; transitions order status to <strong><code>PaymentReceived</code></strong>.</li>
+    </ul>
+  </li>
+</ol>
+
+<!-- CHAPTER 12 & 13 -->
+<div class="page-break"></div>
+<h2><span class="section-num">12</span> React 19 Frontend Masterclass <span class="tamil-aid">ரியாக்ட் பாடப் பகுதி</span></h2>
+
+<p>Your frontend lives in <code>client/</code> and is built with <strong>React 19</strong>, <strong>TypeScript</strong>, and <strong>Material UI (MUI v9)</strong>.</p>
+
+<h3>1. Key Components:</h3>
+<ul>
+  <li><code>App.tsx</code>: Root layout. Contains the theme provider and the background gradient (<code>#99101f</code> crimson vignette).</li>
+  <li><code>NavBar.tsx</code>: Top bar with Joker card logo, Gothic Fraktur title <code>ℭ𝔯𝔞𝔭ℭ𝔞𝔯𝔱</code>, search input, catalog link, and shopping cart badge.</li>
+  <li><code>ProductCard.tsx</code>: 4-column card displaying full-bleed cover image, product title, bold price, and <code>● In stock</code> badge. Clicking the card navigates to <code>/catalog/{id}</code>.</li>
+  <li><code>ProductDetails.tsx</code>: Displays product specifications, quantity picker, and two buttons: <code>ADD TO CART</code> and glowing <code>DIRECT BUY</code>.</li>
+  <li><code>CheckoutStepper.tsx</code>: 3-step checkout wizard (Address &rarr; Review &rarr; Stripe Payment).</li>
+</ul>
+
+<h2><span class="section-num">13</span> Redux Toolkit &amp; RTK Query Caching <span class="tamil-aid">நிலை மேலாண்மை</span></h2>
+
+<p>In standard React, fetching data requires repetitive <code>useEffect</code>, <code>useState(data)</code>, <code>useState(loading)</code>, and manual error handling. <strong>RTK Query</strong> automates this:</p>
+
+<h3>1. Base API Configuration (<code>src/app/api/baseApi.ts</code>):</h3>
+<pre><code>export const baseApi = createApi({
+    reducerPath: 'api',
+    baseQuery: fetchBaseQuery({
+        baseUrl: import.meta.env.VITE_API_URL || 'https://localhost:7000/api',
+        credentials: 'include' // Sends authentication cookies automatically!
+    }),
+    tagTypes: ['Basket', 'Orders'], // Tags used for automatic cache invalidation
+    endpoints: () =&gt; ({})
+});</code></pre>
+
+<h3>2. The Magic of Tag Invalidation:</h3>
+<p>When you define endpoints in <code>basketApi.ts</code>:</p>
+<pre><code>getBasket: builder.query&lt;Basket, void&gt;({
+    query: () =&gt; 'basket',
+    providesTags: ['Basket'] // Caches the basket under the 'Basket' tag
+}),
+addBasketItem: builder.mutation&lt;Basket, {productId: number, quantity: number}&gt;({
+    query: ({productId, quantity}) =&gt; ({
+        url: `basket/items?productId=${productId}&amp;quantity=${quantity}`,
+        method: 'POST'
+    }),
+    invalidatesTags: ['Basket'] // Invalidates the cache!
+})</code></pre>
+<div class="callout success">
+  <strong>How it works:</strong> When you call <code>addBasketItem</code>, RTK Query detects that the <code>['Basket']</code> tag is invalidated. It <strong>automatically re-fetches the latest basket in the background</strong>, and updates the cart badge on your navbar instantly without any manual state coding!
+</div>
+
+<!-- CHAPTER 14 & 15 -->
+<div class="page-break"></div>
+<h2><span class="section-num">14</span> End-to-End User Journey Walkthrough <span class="tamil-aid">முழு செயல்முறை ஓட்டம்</span></h2>
+
+<p>Let's follow a customer from the second they visit the store to receiving their order:</p>
+
+<div class="diagram-container">
+1. Customer visits https://localhost:3000
+   └── React calls GET :7000/api/products ➔ Gateway ➔ Catalog.API (:5001)
+   └── Products rendered on 4-column card grid
+
+2. Customer clicks "ADD TO CART"
+   └── React reads/creates `basketId` cookie
+   └── Calls POST :7000/api/basket/items ➔ Gateway ➔ Basket.API (:5003)
+   └── Basket.API verifies item with Catalog.API, saves item in basket.db
+   └── Redux updates; navbar shopping cart icon badge changes from 0 to 1
+
+3. Customer navigates to /checkout
+   └── React calls POST :7000/api/payments ➔ Gateway ➔ Payments.API (:5025)
+   └── Payments.API asks Basket.API for total, creates Stripe PaymentIntent ($180.00)
+   └── Returns `clientSecret` to React
+
+4. Customer enters Shipping Address &amp; Card Details
+   └── React calls POST :7000/api/orders ➔ Gateway ➔ Ordering.API (:5268)
+   └── Order saved in ordering.db with status = "Pending"
+   └── React submits card to Stripe: stripe.confirmPayment(clientSecret)
+
+5. Stripe notifies Server via Webhook
+   └── Stripe sends POST :7000/api/payments/webhook ➔ Payments.API
+   └── Payments.API verifies HMAC signature, calls Ordering.API
+   └── Order status updated: "Pending" ➔ "PaymentReceived"
+   └── Basket cleared; customer sees Order Confirmation screen!
+</div>
+
+<h2><span class="section-num">15</span> Developer Tutorial: Adding a New Feature <span class="tamil-aid">புதிய அம்சம் சேர்த்தல்</span></h2>
+
+<p>Follow this exact 5-step checklist whenever you need to add a new property to the project (e.g. adding <code>Rating</code> to products):</p>
+
+<ol>
+  <li><strong>Update C# Entity:</strong> In <code>Catalog.API/Entities/Product.cs</code>, add:
+    <pre><code>public double Rating { get; set; } = 5.0;</code></pre>
+  </li>
+  <li><strong>Run EF Core Migration:</strong> In terminal:
+    <pre><code>cd d:\E-Commerse\Catalog.API
+dotnet ef migrations add AddRatingToProduct
+dotnet ef database update</code></pre>
+  </li>
+  <li><strong>Verify in Postman:</strong> Send <code>GET https://localhost:7000/api/products</code> and check that <code>"rating": 5.0</code> appears in the JSON output.</li>
+  <li><strong>Update TypeScript Interface:</strong> In <code>client/src/app/models/product.ts</code>, add:
+    <pre><code>rating: number;</code></pre>
+  </li>
+  <li><strong>Render in React:</strong> In <code>ProductCard.tsx</code>, import MUI <code>Rating</code>:
+    <pre><code>&lt;Rating value={product.rating} precision={0.5} readOnly size="small" /&gt;</code></pre>
+  </li>
+</ol>
+
+<!-- CHAPTER 16 & 17 -->
+<div class="page-break"></div>
+<h2><span class="section-num">16</span> DevOps: Running, Testing &amp; Docker <span class="tamil-aid">இயக்குதல் மற்றும் சோதனை</span></h2>
+
+<h3>1. Running Locally (Development Mode):</h3>
+<ul>
+  <li><strong>Backend:</strong> Open PowerShell:
+    <pre><code>cd d:\E-Commerse
+.\start-microservices.ps1</code></pre>
+    *(Launches 6 terminal windows for each microservice and Gateway)*
+  </li>
+  <li><strong>Frontend:</strong> Open another PowerShell:
+    <pre><code>cd d:\E-Commerse\client
+npm run dev</code></pre>
+    *(Open browser to <code>https://localhost:3000</code>)*
+  </li>
+</ul>
+
+<h3>2. Testing with Postman:</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Endpoint</th>
+      <th>Method</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>https://localhost:7000/api/products</code></td>
+      <td><code>GET</code></td>
+      <td>Fetch products with search, sorting, and pagination</td>
+    </tr>
+    <tr>
+      <td><code>https://localhost:7000/api/products/filters</code></td>
+      <td><code>GET</code></td>
+      <td>Fetch distinct brands and types</td>
+    </tr>
+    <tr>
+      <td><code>https://localhost:7000/api/login?useCookies=true</code></td>
+      <td><code>POST</code></td>
+      <td>Login with <code>{"email":"bob@test.com","password":"Pa$$W0rd"}</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>3. Containerization with Docker:</h3>
+<p>Your multi-stage <code>Dockerfile</code> compiles all services with .NET 10 SDK and packages them into a lightweight runtime container:</p>
+<pre><code># Build and run container:
+docker build -t crapcart-backend .
+docker run -d -p 8080:8080 --name crapcart crapcart-backend</code></pre>
+
+<h2><span class="section-num">17</span> Debugging Common Errors <span class="tamil-aid">பிழை திருத்துதல்</span></h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Error Message</th>
+      <th>Why It Happened <span class="tamil-aid">காரணம்</span></th>
+      <th>How to Fix <span class="tamil-aid">தீர்வு</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Blocked by CORS policy</strong></td>
+      <td>Browser blocked request from port 3000 to port 7000.</td>
+      <td>In <code>Gateway.API/Program.cs</code>, ensure CORS policy includes <code>https://localhost:3000</code> and calls <code>.AllowCredentials()</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>404 Not Found</strong></td>
+      <td>Gateway route does not match URL pattern.</td>
+      <td>Check <code>Gateway.API/appsettings.json</code> route paths and ensure the target service terminal is actively running.</td>
+    </tr>
+    <tr>
+      <td><strong>500 Internal Server Error</strong></td>
+      <td>C# crash or unhandled exception in backend.</td>
+      <td>Look at the PowerShell terminal of that microservice. The red text shows the exact file and line number of the crash.</td>
+    </tr>
+    <tr>
+      <td><strong>Cookie / Login not saving</strong></td>
+      <td>Cookie rejected due to browser cross-domain security.</td>
+      <td>In <code>Identity.API/Program.cs</code>, configure cookie policy with <code>SameSite = SameSiteMode.None</code> and <code>Secure = CookieSecurePolicy.Always</code> over HTTPS.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- CHAPTER 18 -->
+<div class="page-break"></div>
+<h2><span class="section-num">18</span> Developer Plain-English &amp; Tamil Glossary <span class="tamil-aid">கலைச்சொல் அகராதி</span></h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Term</th>
+      <th>Plain-English Explanation</th>
+      <th>Simple Tamil Explanation <span class="tamil-aid">எளிமையான தமிழ் விளக்கம்</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>API</strong></td>
+      <td>A digital messenger that takes requests from the React frontend and returns data from the backend.</td>
+      <td>முன் பகுதி (React) கேட்கும் தகவலை பின் பகுதியில் (C#) இருந்து கொண்டு வந்து கொடுக்கும் தகவல் பாலம்.</td>
+    </tr>
+    <tr>
+      <td><strong>Reverse Proxy (YARP)</strong></td>
+      <td>A security guard at the front door that receives all web traffic and routes it to the right internal microservice.</td>
+      <td>அனைத்து பயனர்களின் கோரிக்கைகளையும் முதலில் ஏற்று, சரியான சர்வீஸுக்கு அனுப்பி வைக்கும் முதன்மை நுழைவு வாயில்.</td>
+    </tr>
+    <tr>
+      <td><strong>DbContext</strong></td>
+      <td>The bridge between C# and the database. Allows querying tables using C# code instead of SQL.</td>
+      <td>C# குறியீட்டைப் பயன்படுத்தி SQL தரவுத்தளத்துடன் நேரடியாகத் தொடர்பு கொள்ள உதவும் பாலம்.</td>
+    </tr>
+    <tr>
+      <td><strong>Migration</strong></td>
+      <td>A version-controlled script that updates database tables whenever you modify C# classes.</td>
+      <td>C# மாடல்களில் மாற்றம் செய்யும்போது, தரவுத்தள அட்டவணைகளை தானாக புதுப்பிக்கும் ஸ்கிரிப்ட்.</td>
+    </tr>
+    <tr>
+      <td><strong>DTO</strong></td>
+      <td>Data Transfer Object: A lightweight class sent across the network containing only necessary fields.</td>
+      <td>தேவையான தகவல்களை மட்டும் நெட்வொர்க்கில் பரிமாறிக்கொள்ள பயன்படும் எளிய தரவுப் பெட்டி.</td>
+    </tr>
+    <tr>
+      <td><strong>RTK Query</strong></td>
+      <td>A specialized caching tool in Redux that caches server data in the browser and updates the UI automatically.</td>
+      <td>சர்வரில் இருந்து பெற்ற தகவல்களை பிரவுசரில் சேமித்து வைத்து, தானாக திரையைப் புதுப்பிக்கும் கருவி.</td>
+    </tr>
+    <tr>
+      <td><strong>Webhook</strong></td>
+      <td>An automated server-to-server phone call. Stripe calls your server when a card payment succeeds.</td>
+      <td>ஒரு சர்வர் மற்றொரு சர்வருக்கு தானாக அனுப்பும் உடனடி தகவல் அறிவிப்பு (எ.கா. பணம் செலுத்தப்பட்ட தகவல்).</td>
+    </tr>
+    <tr>
+      <td><strong>Docker Container</strong></td>
+      <td>A virtual shipping box containing your application and runtime, ensuring it runs on any server.</td>
+      <td>உங்கள் செயலியை அனைத்து கணினிகளிலும் எளிதாக இயக்க உதவும் தனியறை தொகுப்பு பெட்டி.</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
